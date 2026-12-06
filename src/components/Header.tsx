@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { SHOP } from '../config'
@@ -10,6 +10,8 @@ interface HeaderProps {
 export default function Header({ activeSection }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const toggleButtonRef = useRef<HTMLButtonElement>(null)
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -19,12 +21,33 @@ export default function Header({ activeSection }: HeaderProps) {
   }, [])
 
   useEffect(() => {
-    if (!mobileOpen) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false)
+    const mediaQuery = window.matchMedia('(min-width: 768px)')
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false)
     }
+    mediaQuery.addEventListener('change', onChange)
+    return () => mediaQuery.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const frame = window.requestAnimationFrame(() => {
+      firstMobileLinkRef.current?.focus()
+    })
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+        toggleButtonRef.current?.focus()
+      }
+    }
+
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [mobileOpen])
 
   return (
@@ -124,6 +147,7 @@ export default function Header({ activeSection }: HeaderProps) {
             </a>
 
             <button
+              ref={toggleButtonRef}
               type="button"
               onClick={() => setMobileOpen((open) => !open)}
               aria-expanded={mobileOpen}
@@ -132,9 +156,9 @@ export default function Header({ activeSection }: HeaderProps) {
               className="grid size-10 place-items-center border border-hairline text-ink transition-colors hover:border-ink md:hidden"
             >
               {mobileOpen ? (
-                <X className="size-4" strokeWidth={1.6} />
+                <X className="size-4" strokeWidth={1.6} aria-hidden="true" />
               ) : (
-                <MenuIcon className="size-4" strokeWidth={1.6} />
+                <MenuIcon className="size-4" strokeWidth={1.6} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -153,17 +177,28 @@ export default function Header({ activeSection }: HeaderProps) {
               className="overflow-hidden border-t border-hairline bg-paper md:hidden"
             >
               <div className="mx-auto flex max-w-6xl flex-col px-6 py-5">
-                {SHOP.nav.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between border-b border-hairline py-3.5 font-display text-2xl text-ink last:border-b-0"
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="size-4 text-ink-subtle" strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                ))}
+                {SHOP.nav.map((item, index) => {
+                  const isActive = activeSection === item.id
+                  return (
+                    <a
+                      key={item.id}
+                      ref={index === 0 ? firstMobileLinkRef : undefined}
+                      href={item.href}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center justify-between border-b border-hairline py-3.5 font-display text-2xl transition-colors last:border-b-0 ${
+                        isActive ? 'text-oolong' : 'text-ink'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight
+                        className={`size-4 ${isActive ? 'text-oolong' : 'text-ink-subtle'}`}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )
+                })}
                 <p className="mt-4 text-xs tracking-[0.12em] uppercase text-ink-subtle">
                   {SHOP.address.line1} · {SHOP.city}
                 </p>
@@ -172,6 +207,24 @@ export default function Header({ activeSection }: HeaderProps) {
           )}
         </AnimatePresence>
       </header>
+
+      {/* Backdrop for click-outside dismissal of mobile drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => {
+              setMobileOpen(false)
+              toggleButtonRef.current?.focus()
+            }}
+            className="fixed inset-0 z-30 bg-ink/20 backdrop-blur-[1px] md:hidden"
+          />
+        )}
+      </AnimatePresence>
     </>
   )
 }

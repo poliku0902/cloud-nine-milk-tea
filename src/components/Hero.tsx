@@ -15,7 +15,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pt-10 pb-20 md:pt-14 md:pb-24 lg:pt-16 lg:pb-28"
+      className="relative scroll-mt-20 overflow-hidden pt-10 pb-20 md:pt-14 md:pb-24 lg:pt-16 lg:pb-28"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-10 lg:gap-14">

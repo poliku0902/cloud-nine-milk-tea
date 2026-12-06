@@ -38,12 +38,10 @@ export const SHOP = {
   phone: '(503) 555-0142',
   phoneHref: 'tel:+15035550142',
   email: 'hello@cloudninemilktea.com',
-  handle: '@cloudninemilktea',
-  social: [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'TikTok', href: 'https://tiktok.com' },
-    { label: 'Facebook', href: 'https://facebook.com' },
-  ] as const,
+  repoUrl: 'https://github.com/poliku0902/cloud-nine-milk-tea',
+  authorName: 'Joshua Romero Silvestre',
+  projectNote:
+    'Concept editorial tea bar website built with React, TypeScript, and Tailwind CSS — focused on typography, responsive layout, and accessible UI craft.',
   nav: [
     { id: 'signatures', label: 'Signatures', href: '#signatures' },
     { id: 'menu', label: 'Menu', href: '#menu' },

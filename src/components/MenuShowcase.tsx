@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { formatPrice } from '../config'
 import {
@@ -13,6 +13,32 @@ import Reveal from './Reveal'
 
 export default function MenuShowcase() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('milk-tea')
+  const tabRefs = useRef<Partial<Record<CategoryId, HTMLButtonElement | null>>>({})
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % CATEGORIES.length
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + CATEGORIES.length) % CATEGORIES.length
+    } else if (event.key === 'Home') {
+      nextIndex = 0
+    } else if (event.key === 'End') {
+      nextIndex = CATEGORIES.length - 1
+    }
+
+    if (nextIndex === null) return
+
+    event.preventDefault()
+    const nextCategory = CATEGORIES[nextIndex]
+    if (!nextCategory) return
+    setActiveCategory(nextCategory.id)
+    tabRefs.current[nextCategory.id]?.focus()
+  }
 
   const visibleDrinks =
     activeCategory === 'all'
@@ -23,7 +49,7 @@ export default function MenuShowcase() {
     <section
       id="menu"
       aria-labelledby="menu-heading"
-      className="py-20 md:py-24 lg:py-28"
+      className="scroll-mt-20 py-20 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
@@ -53,7 +79,7 @@ export default function MenuShowcase() {
             aria-label="Drink categories"
             className="no-scrollbar flex items-center gap-7 overflow-x-auto border-b border-hairline pr-8 md:pr-0"
           >
-            {CATEGORIES.map((category) => {
+            {CATEGORIES.map((category, index) => {
               const selected = activeCategory === category.id
               const count =
                 category.id === 'all'
@@ -63,12 +89,17 @@ export default function MenuShowcase() {
               return (
                 <button
                   key={category.id}
+                  ref={(node) => {
+                    tabRefs.current[category.id] = node
+                  }}
                   type="button"
                   role="tab"
                   id={`tab-${category.id}`}
                   aria-selected={selected}
                   aria-controls="menu-panel"
+                  tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveCategory(category.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={`relative shrink-0 cursor-pointer pb-4 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
                     selected ? 'text-ink' : 'text-ink-subtle hover:text-ink'
                   }`}
@@ -99,6 +130,7 @@ export default function MenuShowcase() {
           id="menu-panel"
           role="tabpanel"
           aria-labelledby={`tab-${activeCategory}`}
+          tabIndex={0}
           className="mt-4"
         >
           <AnimatePresence mode="wait">

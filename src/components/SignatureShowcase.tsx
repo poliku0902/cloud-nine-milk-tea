@@ -8,7 +8,7 @@ export default function SignatureShowcase() {
     <section
       id="signatures"
       aria-labelledby="signatures-heading"
-      className="border-y border-hairline bg-linen/55 py-20 md:py-24 lg:py-28"
+      className="scroll-mt-20 border-y border-hairline bg-linen/55 py-20 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>

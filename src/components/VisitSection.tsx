@@ -9,7 +9,7 @@ export default function VisitSection() {
     <section
       id="visit"
       aria-labelledby="visit-heading"
-      className="py-20 md:py-24 lg:py-28"
+      className="scroll-mt-20 py-20 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
@@ -49,7 +49,7 @@ export default function VisitSection() {
                 <a
                   href={mapsHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center gap-1.5 border-b border-ink/35 pb-0.5 text-xs font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-oolong hover:text-oolong"
                 >
                   <span>Open in Google Maps</span>

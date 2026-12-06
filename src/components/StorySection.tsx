@@ -30,6 +30,7 @@ interface TastingProfile {
   readonly topLayer: string
   readonly middleLayer: string
   readonly baseLayer: string
+  readonly showPearls: boolean
 }
 
 const CUP_PROFILES: readonly TastingProfile[] = [
@@ -40,6 +41,7 @@ const CUP_PROFILES: readonly TastingProfile[] = [
     topLayer: 'Lightly salted cream float',
     middleLayer: 'Cold pasture milk & dark cane glaze',
     baseLayer: 'Warm Okinawa brown sugar pearls',
+    showPearls: true,
   },
   {
     key: 'matcha',
@@ -48,6 +50,7 @@ const CUP_PROFILES: readonly TastingProfile[] = [
     topLayer: 'Whipped mascarpone cheese cloud',
     middleLayer: 'Stone-ground ceremonial matcha & oat milk',
     baseLayer: 'Crystal boba or warm pearls',
+    showPearls: true,
   },
   {
     key: 'taro',
@@ -56,6 +59,7 @@ const CUP_PROFILES: readonly TastingProfile[] = [
     topLayer: 'Sea-salt cream finish',
     middleLayer: 'Freshly steamed purple taro purée',
     baseLayer: 'Silky egg pudding or pearls',
+    showPearls: true,
   },
   {
     key: 'oolong',
@@ -64,6 +68,7 @@ const CUP_PROFILES: readonly TastingProfile[] = [
     topLayer: 'Dense house salted cheese cap',
     middleLayer: 'Charcoal-roasted high-mountain oolong',
     baseLayer: 'Clean finish, no pearls required',
+    showPearls: false,
   },
 ]
 
@@ -75,7 +80,7 @@ export default function StorySection() {
     <section
       id="story"
       aria-labelledby="story-heading"
-      className="border-y border-hairline bg-linen/55 py-20 md:py-24 lg:py-28"
+      className="scroll-mt-20 border-y border-hairline bg-linen/55 py-20 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         {/* Editorial narrative + interior photo */}
@@ -200,7 +205,7 @@ export default function StorySection() {
                 <div className="col-span-5 flex justify-center">
                   <MilkTeaCup
                     palette={CUP_PALETTES[profile.key]}
-                    showSteam
+                    showPearls={profile.showPearls}
                     className="h-56 w-auto sm:h-60"
                     label={`Illustrated layers of ${profile.name} milk tea`}
                   />

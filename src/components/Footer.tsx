@@ -43,27 +43,26 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Connect column */}
+          {/* Concept project column */}
           <div className="md:col-span-4">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-roast-muted/75">
-              Connect · {SHOP.handle}
+              Concept Project
             </p>
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
-              {SHOP.social.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-paper/85 transition-colors hover:text-paper"
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="size-3.5 opacity-60" strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-xs leading-relaxed text-roast-muted">
+            <p className="mt-4 text-sm leading-relaxed text-roast-muted">
+              {SHOP.projectNote}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm">
+              <a
+                href={SHOP.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-paper/90 underline decoration-white/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
+              >
+                <span>View Source on GitHub</span>
+                <ArrowUpRight className="size-3.5 opacity-70" strokeWidth={1.5} aria-hidden="true" />
+              </a>
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-roast-muted">
               Open daily from 11:00 AM (Noon Sundays).
               <br />
               <a
@@ -79,7 +78,7 @@ export default function Footer() {
         {/* Bottom hairline bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-7 text-xs text-roast-muted sm:flex-row sm:items-center">
           <p>
-            © {year} {SHOP.name}. All rights reserved.
+            © {year} {SHOP.name} · Concept site by {SHOP.authorName}.
           </p>
           <a
             href="#top"

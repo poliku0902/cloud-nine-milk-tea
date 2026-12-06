@@ -2,7 +2,7 @@
 
 All photos are from **Pexels** and used under the [Pexels License](https://www.pexels.com/license/)
 (free for commercial and non-commercial use, no attribution required — credit is given here anyway).
-Each file was downloaded at roughly 1000 px wide (1600 px for the two landscape shots) and is stored
+Each file was downloaded at roughly 1000 px wide (1600 px for the interior landscape shot) and is stored
 locally in `/public/images/`. Nothing is hotlinked.
 
 | File | Photographer | Source | Photo page |
@@ -27,12 +27,11 @@ locally in `/public/images/`. Nothing is hotlinked.
 | `cheese-foam-oolong.jpg` | Amar Preciado | Pexels | https://www.pexels.com/photo/a-glass-of-milk-tea-on-a-wooden-surface-9271564/ |
 | `cheese-foam-strawberry.jpg` | Denys Gromov | Pexels | https://www.pexels.com/photo/sliced-strawberry-fruit-on-a-cold-drink-5668258/ |
 | `cheese-foam-cocoa.jpg` | Dicky Agustian | Pexels | https://www.pexels.com/photo/iced-coffee-with-whipped-cream-and-sprinkles-32972543/ |
-| `hero.jpg` | Dovinda Rd | Pexels | https://www.pexels.com/photo/colorful-assorted-iced-beverages-on-a-wooden-platter-31336121/ |
 | `about.jpg` | zona .exe123ph (Christian Ponce) | Pexels | https://www.pexels.com/photo/cozy-indoor-cafe-with-wooden-interior-decor-34104248/ |
 
 ## Replacing a photo
 
 Keep the same filename and drop your own file into `/public/images/` — no code changes needed.
-Photos are referenced in `src/data/menuData.js` (`image` field) and `src/config.js`
+Photos are referenced in `src/data/menu.ts` (`image` field) and `src/config.ts`
 (`heroImage`, `aboutImage`). If a file is ever missing, the site automatically shows the drawn
 SVG milk-tea cup instead of a broken image icon.

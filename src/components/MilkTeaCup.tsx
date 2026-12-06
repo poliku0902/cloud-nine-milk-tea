@@ -5,6 +5,8 @@ interface MilkTeaCupProps {
   palette?: CupPalette
   className?: string
   showSteam?: boolean
+  showIce?: boolean
+  showPearls?: boolean
   label?: string
 }
 
@@ -17,6 +19,8 @@ export default function MilkTeaCup({
   palette = CUP_PALETTES.brownsugar,
   className = '',
   showSteam = false,
+  showIce = true,
+  showPearls = true,
   label = 'Illustrated glass of Cloud Nine milk tea',
 }: MilkTeaCupProps) {
   const uid = useId().replace(/:/g, '')
@@ -45,8 +49,8 @@ export default function MilkTeaCup({
         </clipPath>
       </defs>
 
-      {/* Optional delicate rising aroma lines */}
-      {showSteam && (
+      {/* Optional delicate rising aroma lines (hot pours only) */}
+      {showSteam && !showIce && (
         <g
           stroke="#7F5534"
           strokeOpacity="0.45"
@@ -95,11 +99,13 @@ export default function MilkTeaCup({
         />
 
         {/* Translucent ice facets */}
-        <g fill="#FFFFFF" fillOpacity="0.34" stroke="#1F1A17" strokeOpacity="0.14" strokeWidth="1.1">
-          <rect x="82" y="150" width="26" height="26" rx="4" transform="rotate(-11 95 163)" />
-          <rect x="118" y="160" width="28" height="28" rx="4" transform="rotate(14 132 174)" />
-          <rect x="96" y="186" width="24" height="24" rx="4" transform="rotate(7 108 198)" />
-        </g>
+        {showIce && (
+          <g fill="#FFFFFF" fillOpacity="0.34" stroke="#1F1A17" strokeOpacity="0.14" strokeWidth="1.1">
+            <rect x="82" y="150" width="26" height="26" rx="4" transform="rotate(-11 95 163)" />
+            <rect x="118" y="160" width="28" height="28" rx="4" transform="rotate(14 132 174)" />
+            <rect x="96" y="186" width="24" height="24" rx="4" transform="rotate(7 108 198)" />
+          </g>
+        )}
 
         {/* Subtle vertical glass refraction highlight */}
         <path
@@ -111,24 +117,28 @@ export default function MilkTeaCup({
         />
 
         {/* Hand-simmered tapioca pearls */}
-        <g fill={palette.pearl}>
-          <circle cx="91" cy="272" r="7.2" />
-          <circle cx="108" cy="282" r="7.4" />
-          <circle cx="124" cy="270" r="7.2" />
-          <circle cx="141" cy="281" r="7.3" />
-          <circle cx="152" cy="268" r="6.8" />
-          <circle cx="96" cy="291" r="7" />
-          <circle cx="126" cy="291" r="7.1" />
-          <circle cx="146" cy="294" r="6.5" />
-        </g>
+        {showPearls && (
+          <>
+            <g fill={palette.pearl}>
+              <circle cx="91" cy="272" r="7.2" />
+              <circle cx="108" cy="282" r="7.4" />
+              <circle cx="124" cy="270" r="7.2" />
+              <circle cx="141" cy="281" r="7.3" />
+              <circle cx="152" cy="268" r="6.8" />
+              <circle cx="96" cy="291" r="7" />
+              <circle cx="126" cy="291" r="7.1" />
+              <circle cx="146" cy="294" r="6.5" />
+            </g>
 
-        {/* Quiet specular glints on pearls */}
-        <g fill="#FAF7F2" fillOpacity="0.45">
-          <circle cx="88.5" cy="269.5" r="1.7" />
-          <circle cx="121.5" cy="267.5" r="1.7" />
-          <circle cx="138.5" cy="278.5" r="1.6" />
-          <circle cx="105.5" cy="279.5" r="1.6" />
-        </g>
+            {/* Quiet specular glints on pearls */}
+            <g fill="#FAF7F2" fillOpacity="0.45">
+              <circle cx="88.5" cy="269.5" r="1.7" />
+              <circle cx="121.5" cy="267.5" r="1.7" />
+              <circle cx="138.5" cy="278.5" r="1.6" />
+              <circle cx="105.5" cy="279.5" r="1.6" />
+            </g>
+          </>
+        )}
       </g>
 
       {/* Outer crisp architectural glass outline */}

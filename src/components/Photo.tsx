@@ -23,7 +23,8 @@ export default function Photo({
   imgClassName = '',
   priority = false,
 }: PhotoProps) {
-  const [failed, setFailed] = useState(false)
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const failed = failedSrc === src
 
   if (!src || failed) {
     return (
@@ -43,7 +44,7 @@ export default function Photo({
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(src)}
         className={`h-full w-full object-cover ${imgClassName}`}
       />
     </div>
